@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import UTC
 from json import JSONDecodeError
 from typing import TYPE_CHECKING, Any, ClassVar, NamedTuple, Optional, Self
 
@@ -668,7 +669,7 @@ class AniListClient:
         return AccessToken(
             decrypt(resp["token"]),
             resp["refresh"],
-            resp["expiry"],
+            resp["expiry"].replace(tzinfo=UTC),
         )
 
     async def get_headers(self, user_id: int) -> dict[str, str]:

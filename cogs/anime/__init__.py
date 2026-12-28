@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import random
 from collections import ChainMap
+from datetime import UTC
 from typing import TYPE_CHECKING, Annotated, Any, Literal, Optional, cast
 
 import discord
@@ -344,7 +345,7 @@ class AniList(BaseCog, name="Anime"):
             ctx.author.id,
         )
 
-        if expiry and expiry > datetime_now():
+        if expiry and expiry.replace(tzinfo=UTC) > datetime_now():
             embed = SuccessEmbed(description="You are already logged in. Log out and back in to renew the session.")
             embed.set_footer(text=f"Run `{ctx.clean_prefix}anilist logout` to log out.")
             return await ctx.send(embed=embed)

@@ -216,7 +216,7 @@ class General(BaseCog):
                 VALUES ($1, $2, $3, $4)
         """
         try:
-            await self.bot.pool.execute(query, user.id, crypted, token.refresh, token.expiry)
+            await self.bot.pool.execute(query, user.id, crypted, token.refresh, token.expiry.replace(tzinfo=None))
 
         except UniqueViolationError:
             raise GenericError("User is already logged in.") from None
