@@ -5,12 +5,12 @@ ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 ENV UV_LINK_MODE=copy
 
-ADD . /app
 WORKDIR /app
 
-RUN apt-get -y update
-RUN apt-get -y install git
+COPY pyproject.toml uv.lock ./
+RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-install-project
 
+ADD . /app
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen
 
 EXPOSE 8013
